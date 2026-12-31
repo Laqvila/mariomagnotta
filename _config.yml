@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll): file del repository da non pubblicare sul sito.
+# Guide interne, note di sicurezza e lo strumento di prerender servono a chi
+# lavora sul sito, non ai visitatori (e contengono recapiti personali).
+exclude:
+  - README.md
+  - GUIDA.md
+  - SECURITY.md
+  - tools
