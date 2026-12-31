@@ -12,6 +12,13 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+  // con i cookie bloccati nel browser localStorage lancia un errore: le scelte valgono allora
+  // solo per la visita in corso e la pagina continua a funzionare
+  const mem = {};
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return k in mem ? mem[k] : null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }
+  };
 
   /* =========================================================
      LINGUA / i18n
@@ -20,7 +27,7 @@
   function detectLang() {
     const q = new URLSearchParams(location.search).get("lang");
     if (q && LANGS.includes(q)) return q;
-    const saved = localStorage.getItem("mm-lang");
+    const saved = store.get("mm-lang");
     if (saved && LANGS.includes(saved)) return saved;
     // Niente deduzione da navigator.language: Googlebot renderizza in en-US e
     // indicizzerebbe la home italiana in inglese. Default: italiano.
@@ -55,13 +62,13 @@
      COOKIE CONSENT
      ========================================================= */
   const CONSENT_KEY = "mm-consent";
-  const hasYTConsent = () => localStorage.getItem(CONSENT_KEY) === "all";
+  const hasYTConsent = () => store.get(CONSENT_KEY) === "all";
   const banner = $("#cookie-banner");
-  function showBanner() { if (banner && !localStorage.getItem(CONSENT_KEY)) banner.hidden = false; }
+  function showBanner() { if (banner && !store.get(CONSENT_KEY)) banner.hidden = false; }
   /* «Gestisci cookie» nel piede: riapre la scelta anche se è già stata fatta */
   function openCookieChoice(e) { if (e) e.preventDefault(); if (banner) banner.hidden = false; const b = $("#cookie-reject"); if (b) b.focus(); }
   function setConsent(v) {
-    localStorage.setItem(CONSENT_KEY, v);
+    store.set(CONSENT_KEY, v);
     if (banner) banner.hidden = true;
     if (v === "all") document.dispatchEvent(new Event("yt-consent-granted"));
     document.dispatchEvent(new Event("mm-consent-done"));
@@ -74,10 +81,6 @@
   const PROMO_KEY = "mm-promo-" + ((promo && promo.dataset.key) || "x");
   const promoScaduto = () => { const u = promo && promo.dataset.until; return !!u && new Date() >= new Date(u); };
   let promoBack = null;
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  };
   function promoKeys(e) {
     if (e.key === "Escape") { closePromo(); return; }
     if (e.key !== "Tab" || !promo || promo.hidden) return;
@@ -191,6 +194,7 @@
     });
   }
   function showConsentOverlay(thumb, onAccept, id) {
+    if ($(".consent-overlay", thumb)) return; // già aperta: un altro clic non ne aggiunge una seconda
     const ov = el("div", "consent-overlay",
       `<p>${t("consent.needed")}</p>
        <button class="btn btn-primary btn-sm cv-accept">${t("consent.btn")}</button>
@@ -240,6 +244,7 @@
       else if (state.mode === "yt" && state.yt) { state.yt.playVideo(); setBtn(true); startTick(); }
     }
     function initYT() {
+      if (state.yt || bar.classList.contains("loading")) return; // un solo lettore per barra
       bar.classList.add("loading");
       loadYTApi();
       ytReady.then(() => {
@@ -260,6 +265,7 @@
     }
     function needYT() {
       if (hasYTConsent()) { initYT(); return; }
+      if ($(".ab-consent", bar)) return; // richiesta già aperta
       // ask consent inline
       bar.classList.add("need-consent");
       const ask = el("div", "ab-consent", `<span>${t("consent.needed")}</span><button class="btn btn-primary btn-xs">${t("consent.btn")}</button>`);
@@ -275,7 +281,7 @@
     btn.addEventListener("click", () => {
       if (state.playing) { pause(); return; }
       if (state.mode) { reallyPlay(); return; }
-      if (v.audio) initLocal(() => needYT()); else needYT();
+      if (v.audio && !state.localKo) initLocal(() => { state.localKo = true; needYT(); }); else needYT();
     });
     track.addEventListener("click", (e) => {
       const r = track.getBoundingClientRect(), ratio = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
@@ -567,7 +573,7 @@
 
   // language switch
   $$("#lang-switch button").forEach(b => b.addEventListener("click", () => {
-    LANG = b.dataset.lang; localStorage.setItem("mm-lang", LANG);
+    LANG = b.dataset.lang; store.set("mm-lang", LANG);
     applyStatic(); renderAll();
   }));
 

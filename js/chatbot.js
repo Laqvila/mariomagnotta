@@ -11,7 +11,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const AUDIO_DIR = "assets/audio/";
 
-  const lang = () => localStorage.getItem("mm-lang") || "it";
+  // con i cookie bloccati localStorage lancia un errore: la chat funziona lo stesso, senza memoria
+  const lang = () => { try { return localStorage.getItem("mm-lang") || "it"; } catch (e) { return "it"; } };
   const t = (k) => { const e = (typeof I18N !== "undefined") && I18N[k]; return (e && (e[lang()] || e.it)) || k; };
 
   /* ---------- MOTORE (portato dall'app) ---------- */
@@ -169,7 +170,8 @@
   const CHAT_KEY = "mm-chat-audio";
   let history = [];
   try { history = JSON.parse(localStorage.getItem(CHAT_KEY) || "[]"); } catch (e) { history = []; }
-  const save = () => localStorage.setItem(CHAT_KEY, JSON.stringify(history.slice(-60)));
+  if (!Array.isArray(history)) history = [];
+  const save = () => { try { localStorage.setItem(CHAT_KEY, JSON.stringify(history.slice(-60))); } catch (e) {} };
 
   function bubbleHTML(m) {
     if (m.who === "me") return `<div class="chat-msg user">${esc(m.text)}</div>`;
