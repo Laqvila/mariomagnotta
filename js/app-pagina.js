@@ -106,9 +106,9 @@
                 en:"Quotes, chat and games work anywhere. You only need internet for news, videos and the shop.",
                 es:"Frases, chat y juegos funcionan en cualquier sitio. Internet solo hace falta para noticias, vídeos y la tienda." },
     "ap.o3t": { it:"Niente pubblicità", en:"No ads", es:"Sin publicidad" },
-    "ap.o3d": { it:"Nessun acquisto nell'app. L'account è facoltativo e serve solo a ritrovare preferite e medaglie su un altro telefono.",
-                en:"No in-app purchases. An account is optional and only keeps your favourites and medals across phones.",
-                es:"Sin compras dentro de la app. La cuenta es opcional y solo sirve para recuperar favoritas y medallas en otro teléfono." },
+    "ap.o3d": { it:"Nessun acquisto nell'app. L'account è gratuito e ti fa ritrovare preferite e medaglie su un altro telefono. Su iPhone e iPad puoi usare l'app anche senza.",
+                en:"No in-app purchases. The account is free and brings your favourites and medals to another phone. On iPhone and iPad you can also use the app without one.",
+                es:"Sin compras dentro de la app. La cuenta es gratuita y te permite recuperar favoritas y medallas en otro teléfono. En iPhone y iPad puedes usar la app también sin cuenta." },
 
     "ap.cta.title": { it:"Scarica <span class='hl'>Magnotta</span>", en:"Get <span class='hl'>Magnotta</span>", es:"Descarga <span class='hl'>Magnotta</span>" },
     "ap.cta.text":  { it:"Gratis e senza pubblicità, per iPhone e Android.", en:"Free and ad-free, for iPhone and Android.", es:"Gratis y sin publicidad, para iPhone y Android." },

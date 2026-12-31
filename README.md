@@ -24,7 +24,7 @@ Vedi [`SECURITY.md`](SECURITY.md) per la configurazione consigliata di **Cloudfl
 
 ## Crediti
 - Evento «Magnotta: viralità spontanea» — [Associazione Culturale 3:33](https://3e33.it) · [Mirko Rocci](https://mirkorocci.it)
-- Docufilm «[Semplice Cliente](https://semplicecliente.com)» — Alessio De Leonardis · Duende Film
+- Docufilm «[Semplice Cliente](https://mariomagnotta.com/#film)» — Alessio De Leonardis · Duende Film
 - Archivio storico: [magnotta.it](https://magnotta.it)
 - Murale di Daniele Gottastia, L'Aquila
 

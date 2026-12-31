@@ -327,7 +327,7 @@
       thumb.innerHTML = `<img loading="lazy" src="${YT_THUMB(v.id)}" alt="${tr(v.titolo)}" /><div class="vplay"><span>▶</span></div>`;
       wireThumb(thumb, v.id, tr(v.titolo));
       const txt = el("div", "scard-text", `<h3>⭐ ${tr(v.titolo)}</h3><p>${tr(v.desc)}</p>`);
-      if (v.audio) txt.appendChild(buildAudioBar(v));
+      if (v.audio || v.ascolta) txt.appendChild(buildAudioBar(v));
       card.appendChild(thumb); card.appendChild(txt);
       sp.appendChild(card);
     });
